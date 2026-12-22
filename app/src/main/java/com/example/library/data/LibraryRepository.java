@@ -1,41 +1,46 @@
-package com.example.library.data;
+package com.example.libraryapp.data;
 
-import com.example.library.model.Book;
-import com.example.library.model.BorrowRecord;
+import android.content.Context;
+import com.example.libraryapp.model.Book;
+import com.example.libraryapp.model.BorrowRecord;
 import java.util.ArrayList;
 import java.util.List;
 
 public class LibraryRepository {
     private final ArrayList<Book> books = new ArrayList<>();
     private final ArrayList<BorrowRecord> records = new ArrayList<>();
-    private int nextBookId = 1, nextRecordId = 1;
+    private int nextMaPhieu = 1;
 
-    // ================= Book =================
-
-    /** Trả về id mới, hoặc -1 nếu trùng mã sách. */
-    public long addBook(Book b) {
-        for (Book x : books) {
-            if (x.getCode() != null && x.getCode().equalsIgnoreCase(b.getCode())) return -1;
-        }
-        b.setId(nextBookId++);
-        books.add(b);
-        return b.getId();
+    public LibraryRepository(Context ctx) {
+        reload();
     }
 
+    /** Đọc lại dữ liệu. Bản SQLite: nạp lại 2 list từ DB. Bản ArrayList: chỉ nạp dữ liệu mẫu nếu rỗng. */
+    public void reload() {
+        if (books.isEmpty()) {
+            books.add(new Book("B01", "Lập trình Java cơ bản", "Nguyễn Văn A", 3));
+            books.add(new Book("B02", "Cấu trúc dữ liệu và giải thuật", "Trần Thị B", 2));
+            books.add(new Book("B03", "Cơ sở dữ liệu", "Lê Văn C", 1));
+        }
+    }
+
+    // ---- Book ----
     public List<Book> getAllBooks() { return new ArrayList<>(books); }
 
-    public Book getBookById(int id) {
-        for (Book b : books) if (b.getId() == id) return b;
+    public Book findBook(String maSach) {
+        if (maSach == null) return null;
+        for (Book b : books) {
+            if (b.getMaSach().equalsIgnoreCase(maSach.trim())) return b;
+        }
         return null;
     }
 
-    /** Từ khóa rỗng thì trả về toàn bộ danh sách. */
     public List<Book> searchBooks(String keyword) {
         if (keyword == null || keyword.trim().isEmpty()) return getAllBooks();
-        List<Book> result = new ArrayList<>();
         String k = keyword.toLowerCase().trim();
+        List<Book> result = new ArrayList<>();
         for (Book b : books) {
-            if (contains(b.getTitle(), k) || contains(b.getAuthor(), k) || contains(b.getCode(), k)) {
+            if (contains(b.getTenSach(), k) || contains(b.getTacGia(), k) || contains(b.getMaSach(), k)) {
                 result.add(b);
             }
         }
@@ -46,85 +51,45 @@ public class LibraryRepository {
         return field != null && field.toLowerCase().contains(k);
     }
 
-    public boolean updateBook(Book b) {
-        for (int i = 0; i < books.size(); i++) {
-            if (books.get(i).getId() == b.getId()) {
-                books.set(i, b);
-                return true;
-            }
+    /** IllegalArgumentException nếu mã/tên trống, số lượng < 0, hoặc trùng mã. */
+    public void addBook(Book b) {
+        if (b == null || isBlank(b.getMaSach()) || isBlank(b.getTenSach())) {
+            throw new IllegalArgumentException("Mã sách và tên sách không được để trống");
         }
-        return false; // không tìm thấy id
+        if (b.getSoLuong() < 0) {
+            throw new IllegalArgumentException("Số lượng không hợp lệ");
+        }
+        b.setMaSach(b.getMaSach().trim());
+        if (findBook(b.getMaSach()) != null) {
+            throw new IllegalArgumentException("Mã sách đã tồn tại: " + b.getMaSach());
+        }
+        books.add(b);
     }
 
-    /** Trả false nếu không tìm thấy hoặc sách còn phiếu chưa trả. */
-    public boolean deleteBook(int id) {
-        if (countBorrowing(id) > 0) return false;
-        for (int i = 0; i < books.size(); i++) {
-            if (books.get(i).getId() == id) {
-                books.remove(i);
-                return true;
-            }
-        }
-        return false;
+    private boolean isBlank(String s) { return s == null || s.trim().isEmpty(); }
+
+    // ---- BorrowRecord ----
+    public List<BorrowRecord> getActiveBorrows() {
+        List<BorrowRecord> result = new ArrayList<>();
+        for (BorrowRecord r : records) if (!r.isDaTra()) result.add(r);
+        return result;
     }
 
-    // ================= BorrowRecord =================
+    public List<BorrowRecord> getHistory() { return new ArrayList<>(records); }
 
-    public long addRecord(BorrowRecord r) {
-        r.setId(nextRecordId++);
+    /** Gán maPhieu mới rồi lưu. */
+    public void saveBorrow(BorrowRecord r) {
+        r.setMaPhieu(nextMaPhieu++);
         records.add(r);
-        return r.getId();
     }
 
-    /** Trả false nếu không có phiếu hoặc phiếu đã trả rồi. */
-    public boolean markReturned(int recordId, String returnDate) {
-        for (BorrowRecord r : records) {
-            if (r.getId() == recordId && !r.isReturned()) {
-                r.setReturnDate(returnDate);
-                return true;
+    /** Cập nhật phiếu theo maPhieu (dùng khi trả sách). */
+    public void updateBorrow(BorrowRecord r) {
+        for (int i = 0; i < records.size(); i++) {
+            if (records.get(i).getMaPhieu() == r.getMaPhieu()) {
+                records.set(i, r);
+                return;
             }
         }
-        return false;
-    }
-
-    public List<BorrowRecord> getAllRecords() { return new ArrayList<>(records); }
-
-    public List<BorrowRecord> getRecordsByBook(int bookId) {
-        List<BorrowRecord> result = new ArrayList<>();
-        for (BorrowRecord r : records) {
-            if (r.getBookId() == bookId) result.add(r);
-        }
-        return result;
-    }
-
-    // ================= Nghiệp vụ truy vấn =================
-
-    /** Số bản của một đầu sách đang được mượn. */
-    public int countBorrowing(int bookId) {
-        int n = 0;
-        for (BorrowRecord r : records) {
-            if (r.getBookId() == bookId && !r.isReturned()) n++;
-        }
-        return n;
-    }
-
-    /** Tổng số bản đang được mượn (thống kê). */
-    public int countAllBorrowing() {
-        int n = 0;
-        for (BorrowRecord r : records) if (!r.isReturned()) n++;
-        return n;
-    }
-
-    /** Số bản còn khả dụng = quantity - số phiếu chưa trả. */
-    public int getAvailable(int bookId) {
-        Book b = getBookById(bookId);
-        return b == null ? 0 : b.getQuantity() - countBorrowing(bookId);
-    }
-
-    /** today dạng yyyy-MM-dd. */
-    public List<BorrowRecord> getOverdueRecords(String today) {
-        List<BorrowRecord> result = new ArrayList<>();
-        for (BorrowRecord r : records) if (r.isOverdue(today)) result.add(r);
-        return result;
     }
 }
