@@ -1,8 +1,8 @@
-package com.example.libraryapp.service;
+package com.example.library.service;
 
-import com.example.libraryapp.data.LibraryRepository;
-import com.example.libraryapp.model.Book;
-import com.example.libraryapp.model.BorrowRecord;
+import com.example.library.data.LibraryRepository;
+import com.example.library.model.Book;
+import com.example.library.model.BorrowRecord;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;

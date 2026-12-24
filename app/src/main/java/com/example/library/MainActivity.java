@@ -14,8 +14,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import com.example.libraryapp.data.LibraryRepository;
-import com.example.libraryapp.model.Book;
+import com.example.library.data.LibraryRepository;
+import com.example.library.model.Book;
 
 import java.util.List;
 

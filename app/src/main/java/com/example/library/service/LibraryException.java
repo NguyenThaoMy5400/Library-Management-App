@@ -1,4 +1,4 @@
-package com.example.libraryapp.service;
+package com.example.library.service;
 
 /**
  * Ngoại lệ nghiệp vụ cho các thao tác mượn/trả sách trong LibraryService.

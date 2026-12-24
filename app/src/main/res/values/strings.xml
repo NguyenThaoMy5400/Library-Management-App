@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">LibraryApp</string>
+    <string name="book_copies_format">%1$d cuốn</string>
+    <string name="error_book_not_found">Không tìm thấy thông tin sách</string>
+    <string name="borrow_book_placeholder">Chức năng mượn sách sẽ được kết nối với Thành viên 3</string>
+    <string name="borrow_book_info_format">Mã sách đang chọn: %1$s</string>
 </resources>
