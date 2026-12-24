@@ -7,40 +7,33 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.IntentCompat;
 
-import com.example.libraryapp.data.LibraryRepository;
-import com.example.libraryapp.model.Book;
-import com.example.libraryapp.model.BorrowRecord;
+import com.example.library.data.LibraryRepository;
+import com.example.library.model.Book;
+import com.example.library.model.BorrowRecord;
 
 public class BookDetailActivity extends AppCompatActivity {
-
-    private TextView txtBookTitle;
-    private TextView txtBookAuthor;
-    private TextView txtTotalCopies;
-    private TextView txtAvailableCopies;
-
-    private LibraryRepository repository;
-    private Book book;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_book_detail);
 
-        txtBookTitle = findViewById(R.id.txtBookTitle);
-        txtBookAuthor = findViewById(R.id.txtBookAuthor);
-        txtTotalCopies = findViewById(R.id.txtTotalCopies);
-        txtAvailableCopies = findViewById(R.id.txtAvailableCopies);
+        TextView txtBookTitle = findViewById(R.id.txtBookTitle);
+        TextView txtBookAuthor = findViewById(R.id.txtBookAuthor);
+        TextView txtTotalCopies = findViewById(R.id.txtTotalCopies);
+        TextView txtAvailableCopies = findViewById(R.id.txtAvailableCopies);
 
         Button btnBorrowBook = findViewById(R.id.btnBorrowBook);
 
-        repository = new LibraryRepository(this);
+        LibraryRepository repository = new LibraryRepository(this);
 
         // Nhận thông tin sách từ MainActivity
-        book = (Book) getIntent().getSerializableExtra("book");
+        Book book = IntentCompat.getSerializableExtra(getIntent(), "book", Book.class);
 
         if (book == null) {
-            Toast.makeText(this, "Không tìm thấy thông tin sách",
+            Toast.makeText(this, R.string.error_book_not_found,
                     Toast.LENGTH_SHORT).show();
             finish();
             return;
@@ -49,7 +42,7 @@ public class BookDetailActivity extends AppCompatActivity {
         // Hiển thị thông tin
         txtBookTitle.setText(book.getTenSach());
         txtBookAuthor.setText(book.getTacGia());
-        txtTotalCopies.setText(book.getSoLuong() + " cuốn");
+        txtTotalCopies.setText(getString(R.string.book_copies_format, book.getSoLuong()));
 
         // Tính số sách đang được mượn
         int dangMuon = 0;
@@ -62,14 +55,12 @@ public class BookDetailActivity extends AppCompatActivity {
 
         int khaDung = Math.max(0, book.getSoLuong() - dangMuon);
 
-        txtAvailableCopies.setText(khaDung + " cuốn");
+        txtAvailableCopies.setText(getString(R.string.book_copies_format, khaDung));
 
-        btnBorrowBook.setOnClickListener(v -> {
-            Toast.makeText(
-                    this,
-                    "Chức năng mượn sách sẽ được kết nối với Thành viên 3",
-                    Toast.LENGTH_SHORT
-            ).show();
-        });
+        btnBorrowBook.setOnClickListener(v -> Toast.makeText(
+                this,
+                R.string.borrow_book_placeholder,
+                Toast.LENGTH_SHORT
+        ).show());
     }
 }

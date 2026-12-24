@@ -1,4 +1,4 @@
-package com.example.libraryapp.model;
+package com.example.library.model;
 
 import java.io.Serializable;
 
