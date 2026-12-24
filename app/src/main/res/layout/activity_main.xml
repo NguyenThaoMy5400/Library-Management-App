@@ -39,6 +39,17 @@
         android:backgroundTint="#1E5A80"
         android:textColor="#FFFFFF" />
 
+    <!-- Nút lịch sử mượn / trả -->
+    <Button
+        android:id="@+id/btnBorrowHistory"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="LỊCH SỬ MƯỢN TRẢ"
+        android:textSize="15sp"
+        android:layout_marginTop="8dp"
+        android:backgroundTint="#2E6F95"
+        android:textColor="#FFFFFF" />
+
     <!-- Tiêu đề danh sách -->
     <TextView
         android:layout_width="match_parent"

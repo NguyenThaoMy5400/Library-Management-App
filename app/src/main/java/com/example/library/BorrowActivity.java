@@ -1,13 +1,13 @@
 package com.example.library; // fixing bom
 
 import android.app.DatePickerDialog;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ListView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -16,11 +16,9 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.library.data.LibraryRepository;
 import com.example.library.model.Book;
-import com.example.library.model.BorrowRecord;
 import com.example.library.service.LibraryException;
 import com.example.library.service.LibraryService;
 
-import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
@@ -29,7 +27,7 @@ public class BorrowActivity extends AppCompatActivity {
 
     private TextView tvBorrowBookInfo;
     private EditText edtBorrowerName, edtDueDate;
-    private ListView lvBorrowHistory;
+    private Button btnConfirmBorrow;
     private String bookId;
     private LibraryRepository repository;
     private LibraryService libraryService;
@@ -46,9 +44,8 @@ public class BorrowActivity extends AppCompatActivity {
         edtBorrowerName = findViewById(R.id.edtBorrowerName);
         edtDueDate = findViewById(R.id.edtDueDate);
         Button btnPickDate = findViewById(R.id.btnPickDate);
-        Button btnConfirmBorrow = findViewById(R.id.btnConfirmBorrow);
-        Button btnBackHome = findViewById(R.id.btnBackHome); // <-- Đã thêm ánh xạ
-        lvBorrowHistory = findViewById(R.id.lvBorrowHistory);
+        btnConfirmBorrow = findViewById(R.id.btnConfirmBorrow);
+        Button btnBackHome = findViewById(R.id.btnBackHome);
 
         // 1. Chọn sách cần mượn
         setupBookSpinner();
@@ -61,10 +58,12 @@ public class BorrowActivity extends AppCompatActivity {
         btnConfirmBorrow.setOnClickListener(v -> handleBorrowBook());
 
         // 4. Xử lý nút Quay lại trang chủ
-        btnBackHome.setOnClickListener(v -> finish()); // <-- Đã thêm sự kiện
-
-        // 5. Hiển thị lịch sử mượn / trả
-        showHistory();
+        btnBackHome.setOnClickListener(v -> {
+            Intent intent = new Intent(BorrowActivity.this, MainActivity.class);
+            intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            startActivity(intent);
+            finish();
+        });
     }
 
     private void setupBookSpinner() {
@@ -81,7 +80,7 @@ public class BorrowActivity extends AppCompatActivity {
             public void onItemSelected(AdapterView<?> parent, View view,
                                        int position, long id) {
                 bookId = books.get(position).getMaSach();
-                tvBorrowBookInfo.setText(getString(R.string.borrow_book_info_format, bookId));
+                updateBookAvailabilityUI();
             }
 
             @Override
@@ -145,53 +144,26 @@ public class BorrowActivity extends AppCompatActivity {
             Toast.makeText(this, "Mượn sách thành công!", Toast.LENGTH_SHORT).show();
             edtBorrowerName.setText("");
             edtDueDate.setText("");
-            showHistory(); // cập nhật danh sách ngay
+            updateBookAvailabilityUI();
         } catch (LibraryException e) {
             Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
         }
     }
 
-    // Đổ lịch sử vào ListView, bấm vào phiếu chưa trả để trả sách
-    private void showHistory() {
-        List<BorrowRecord> history = repository.getHistory();
-        List<String> lines = new ArrayList<>();
-        for (BorrowRecord r : history) {
-            Book book = repository.findBook(r.getMaSach());
-            String tenSach = book != null ? book.getTenSach() : r.getMaSach();
-            String trangThai;
-            if (r.isDaTra()) {
-                trangThai = "Đã trả " + r.getNgayTra();
-            } else if (libraryService.isQuaHan(r)) {
-                trangThai = "QUÁ HẠN " + r.getHanTra();
-            } else {
-                trangThai = "Hạn trả " + r.getHanTra();
-            }
-            lines.add("#" + r.getMaPhieu() + " - " + tenSach + "\n" + r.getTenDocGia() + " - " + trangThai);
+    private void updateBookAvailabilityUI() {
+        if (bookId == null) {
+            btnConfirmBorrow.setEnabled(false);
+            return;
         }
-        lvBorrowHistory.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, lines));
-        lvBorrowHistory.setOnItemClickListener((parent, view, position, id) -> {
-            BorrowRecord r = history.get(position);
-            if (!r.isDaTra()) {
-                showReturnConfirmDialog(r.getMaPhieu());
-            }
-        });
-    }
-
-    // Hàm hiển thị AlertDialog xác nhận khi người dùng bấm "Trả sách" trong lịch sử
-    private void showReturnConfirmDialog(int maPhieu) {
-        new AlertDialog.Builder(this)
-                .setTitle("Xác nhận trả sách")
-                .setMessage("Bạn có chắc chắn muốn trả cuốn sách này không?")
-                .setPositiveButton("Đồng ý", (dialog, which) -> {
-                    try {
-                        libraryService.traSach(maPhieu);
-                        Toast.makeText(this, "Đã trả sách thành công!", Toast.LENGTH_SHORT).show();
-                        showHistory();
-                    } catch (LibraryException e) {
-                        Toast.makeText(this, e.getMessage(), Toast.LENGTH_SHORT).show();
-                    }
-                })
-                .setNegativeButton("Hủy", null)
-                .show();
+        int available = libraryService.soKhaDung(bookId);
+        if (available <= 0) {
+            tvBorrowBookInfo.setText(getString(R.string.borrow_book_info_format, bookId) + " (Hết sách)");
+            btnConfirmBorrow.setEnabled(false);
+            btnConfirmBorrow.setAlpha(0.5f);
+        } else {
+            tvBorrowBookInfo.setText(getString(R.string.borrow_book_info_format, bookId) + " (Còn: " + available + ")");
+            btnConfirmBorrow.setEnabled(true);
+            btnConfirmBorrow.setAlpha(1.0f);
+        }
     }
 }

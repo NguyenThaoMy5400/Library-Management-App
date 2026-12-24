@@ -1,6 +1,7 @@
 
 package com.example.library;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 import android.widget.TextView;
@@ -57,10 +58,13 @@ public class BookDetailActivity extends AppCompatActivity {
 
         txtAvailableCopies.setText(getString(R.string.book_copies_format, khaDung));
 
-        btnBorrowBook.setOnClickListener(v -> Toast.makeText(
-                this,
-                R.string.borrow_book_placeholder,
-                Toast.LENGTH_SHORT
-        ).show());
+        btnBorrowBook.setOnClickListener(v -> {
+            Intent intent = new Intent(
+                    BookDetailActivity.this,
+                    BorrowActivity.class
+            );
+            intent.putExtra("BOOK_ID", book.getMaSach());
+            startActivity(intent);
+        });
     }
 }

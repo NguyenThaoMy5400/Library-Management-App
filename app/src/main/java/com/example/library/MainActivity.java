@@ -3,11 +3,14 @@ package com.example.library;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.ContextMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
+import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
@@ -34,6 +37,14 @@ public class MainActivity extends AppCompatActivity {
 
         edtSearch = findViewById(R.id.edtSearch);
         listBooks = findViewById(R.id.listBooks);
+        Button btnAddBook = findViewById(R.id.btnAddBook);
+        btnAddBook.setOnClickListener(v -> startActivity(
+                new Intent(MainActivity.this, AddBookActivity.class)
+        ));
+        Button btnBorrowHistory = findViewById(R.id.btnBorrowHistory);
+        btnBorrowHistory.setOnClickListener(v -> startActivity(
+                new Intent(MainActivity.this, BorrowListActivity.class)
+        ));
 
         // Khởi tạo Repository
         repository = new LibraryRepository(this);
@@ -49,6 +60,20 @@ public class MainActivity extends AppCompatActivity {
 
         // Đăng ký Context Menu
         registerForContextMenu(listBooks);
+
+        // Tìm kiếm sách theo từ khóa (T8)
+        edtSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                refreshBookList();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {}
+        });
 
         // Khôi phục từ khóa tìm kiếm khi xoay màn hình
         if (savedInstanceState != null) {
@@ -69,7 +94,8 @@ public class MainActivity extends AppCompatActivity {
 
     // Cập nhật danh sách sách
     private void refreshBookList() {
-        List<Book> books = repository.getAllBooks();
+        String keyword = edtSearch.getText().toString();
+        List<Book> books = repository.searchBooks(keyword);
         adapter.clear();
         adapter.addAll(books);
         adapter.notifyDataSetChanged();
@@ -128,12 +154,12 @@ public class MainActivity extends AppCompatActivity {
         }
 
         if (id == R.id.ctx_borrow) {
-            Toast.makeText(
-                    this,
-                    "Đã chọn mượn sách: " + book.getTenSach()
-                            + ". Chờ kết nối màn hình mượn sách.",
-                    Toast.LENGTH_SHORT
-            ).show();
+            Intent intent = new Intent(
+                    MainActivity.this,
+                    BorrowActivity.class
+            );
+            intent.putExtra("BOOK_ID", book.getMaSach());
+            startActivity(intent);
             return true;
         }
 
