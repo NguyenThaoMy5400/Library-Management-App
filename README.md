@@ -92,9 +92,9 @@ docs/
 | Thành viên | Vai trò chính |
 | :--- | :--- |
 | Thành viên 1 | Model (`Book`, `BorrowRecord`), SQLite (`DbHelper`, `DAO`), `LibraryRepository` |
-| Thành viên 2 | UI chính (`MainActivity`, `BookDetailActivity`), Context Menu, giữ trạng thái |
+| Thành viên 2 | UI chính (`MainActivity`, `BookDetailActivity`), Context Menu, giữ trạng thái, Slide thuyết trình  |
 | Thành viên 3 | Điều hướng Intent, `AddBookActivity`, `BorrowActivity`, `DatePickerDialog`, Tìm kiếm |
-| Thành viên 4 | `LibraryService`, `LibraryException`, tách `BorrowListActivity`, Kiểm thử (`TC-01` → `TC-13`), Báo cáo & Slide |
+| Thành viên 4 | `LibraryService`, `LibraryException`, tách `BorrowListActivity`, Kiểm thử (`TC-01` → `TC-13`), Báo cáo  |
 
 ---
 
