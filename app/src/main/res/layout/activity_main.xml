@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#F5F7FA"
+    android:padding="16dp">
+
+    <!-- Tiêu đề -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="QUẢN LÝ SÁCH THƯ VIỆN"
+        android:textSize="23sp"
+        android:textStyle="bold"
+        android:textColor="#1E3A5F"
+        android:gravity="center"
+        android:padding="12dp" />
+
+    <!-- Ô tìm kiếm -->
+    <EditText
+        android:id="@+id/edtSearch"
+        android:layout_width="match_parent"
+        android:layout_height="50dp"
+        android:hint="Nhập tên sách hoặc tác giả..."
+        android:padding="12dp"
+        android:textSize="15sp"
+        android:background="#FFFFFF"
+        android:inputType="text" />
+
+    <!-- Nút thêm sách -->
+    <Button
+        android:id="@+id/btnAddBook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="+ THÊM SÁCH"
+        android:textSize="15sp"
+        android:layout_marginTop="12dp"
+        android:backgroundTint="#1E5A80"
+        android:textColor="#FFFFFF" />
+
+    <!-- Tiêu đề danh sách -->
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="DANH SÁCH SÁCH"
+        android:textSize="18sp"
+        android:textStyle="bold"
+        android:textColor="#1E3A5F"
+        android:layout_marginTop="20dp"
+        android:layout_marginBottom="8dp" />
+
+    <!-- Danh sách sách -->
+    <ListView
+        android:id="@+id/listBooks"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:divider="#D9E1EA"
+        android:dividerHeight="1dp"
+        android:background="#FFFFFF"
+        android:padding="5dp" />
+
+</LinearLayout>

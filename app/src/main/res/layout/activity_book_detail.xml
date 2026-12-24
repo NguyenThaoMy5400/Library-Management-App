@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F7FA">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Tiêu đề -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CHI TIẾT SÁCH"
+            android:textSize="24sp"
+            android:textStyle="bold"
+            android:textColor="#1E3A5F"
+            android:gravity="center"
+            android:padding="15dp" />
+
+        <!-- Thông tin sách -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:background="#FFFFFF"
+            android:padding="18dp"
+            android:layout_marginTop="15dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tên sách"
+                android:textColor="#64748B"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/txtBookTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tên sách sẽ hiển thị ở đây"
+                android:textColor="#1E3A5F"
+                android:textSize="21sp"
+                android:textStyle="bold"
+                android:layout_marginBottom="20dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E2E8F0" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tác giả"
+                android:textColor="#64748B"
+                android:textSize="14sp"
+                android:layout_marginTop="15dp" />
+
+            <TextView
+                android:id="@+id/txtBookAuthor"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tên tác giả"
+                android:textColor="#263238"
+                android:textSize="17sp"
+                android:layout_marginBottom="20dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E2E8F0" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Tổng số lượng sách"
+                android:textColor="#64748B"
+                android:textSize="14sp"
+                android:layout_marginTop="15dp" />
+
+            <TextView
+                android:id="@+id/txtTotalCopies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 cuốn"
+                android:textColor="#263238"
+                android:textSize="17sp"
+                android:layout_marginBottom="20dp" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="#E2E8F0" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Số lượng còn có thể mượn"
+                android:textColor="#64748B"
+                android:textSize="14sp"
+                android:layout_marginTop="15dp" />
+
+            <TextView
+                android:id="@+id/txtAvailableCopies"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="0 cuốn"
+                android:textColor="#16803C"
+                android:textSize="20sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+
+        <!-- Nút mượn sách -->
+        <Button
+            android:id="@+id/btnBorrowBook"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:text="MƯỢN SÁCH"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="#FFFFFF"
+            android:backgroundTint="#1E5A80"
+            android:layout_marginTop="25dp" />
+
+    </LinearLayout>
+
+</ScrollView>

@@ -18,7 +18,7 @@ public class DbHelper extends SQLiteOpenHelper {
     @Override
     public void onConfigure(SQLiteDatabase db) {
         super.onConfigure(db);
-        db.setForeignKeyConstraintsEnabled(true); // bật ràng buộc khóa ngoại
+        db.setForeignKeyConstraintsEnabled(true);
     }
 
     @Override

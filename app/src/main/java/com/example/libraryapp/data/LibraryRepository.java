@@ -55,15 +55,14 @@ public class LibraryRepository {
         if (bookDao.insert(b) == -1) {
             throw new IllegalArgumentException("Mã sách đã tồn tại: " + b.getMaSach());
         }
-        books.clear();
-        books.addAll(bookDao.getAll());
+        refreshBooks();
     }
 
     // --- Bổ sung cho context menu (báo nhóm trước khi dùng) ---
     public boolean updateBook(Book b) {
         if (b == null || isBlank(b.getTenSach()) || b.getSoLuong() < 0) return false;
         boolean ok = bookDao.update(b) > 0;
-        if (ok) { books.clear(); books.addAll(bookDao.getAll()); }
+        if (ok) refreshBooks();
         return ok;
     }
 
@@ -74,7 +73,7 @@ public class LibraryRepository {
             if (r.getMaSach().equalsIgnoreCase(maSach.trim())) return false;
         }
         boolean ok = bookDao.delete(maSach.trim()) > 0;
-        if (ok) { books.clear(); books.addAll(bookDao.getAll()); }
+        if (ok) refreshBooks();
         return ok;
     }
 
@@ -105,6 +104,11 @@ public class LibraryRepository {
     }
 
     // ================= Helper =================
+    private void refreshBooks() {
+        books.clear();
+        books.addAll(bookDao.getAll());
+    }
+
     private boolean isBlank(String s) { return s == null || s.trim().isEmpty(); }
 
     private void seedIfEmpty() {

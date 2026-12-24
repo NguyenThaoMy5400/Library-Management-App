@@ -24,7 +24,7 @@ public class BorrowRecordDao {
         return helper.getWritableDatabase().insert(DbHelper.T_BORROW, null, v);
     }
 
-    /** Cập nhật toàn bộ phiếu theo ma_phieu. Trả số dòng bị ảnh hưởng. */
+    /** Cập nhật phiếu theo ma_phieu. Trả số dòng bị ảnh hưởng. */
     public int update(BorrowRecord r) {
         ContentValues v = new ContentValues();
         v.put("ten_doc_gia", r.getTenDocGia());
@@ -49,7 +49,7 @@ public class BorrowRecordDao {
         try (Cursor c = helper.getReadableDatabase().rawQuery(sql, args)) {
             while (c.moveToNext()) {
                 list.add(new BorrowRecord(c.getInt(0), c.getString(1), c.getString(2),
-                        c.getString(3), c.getString(4), c.getString(5))); // ngay_tra null -> null
+                        c.getString(3), c.getString(4), c.getString(5)));
             }
         }
         return list;

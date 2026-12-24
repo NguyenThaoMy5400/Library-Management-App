@@ -34,7 +34,7 @@ public class DaoTest {
     @Test
     public void insertDuplicateMa_fails() {
         bookDao.insert(new Book("B01", "A", "x", 1));
-        assertEquals(-1, bookDao.insert(new Book("b01", "B", "y", 1))); // không phân biệt hoa thường
+        assertEquals(-1, bookDao.insert(new Book("b01", "B", "y", 1)));
     }
 
     @Test
@@ -62,6 +62,6 @@ public class DaoTest {
     @Test
     public void borrow_unknownBook_fails() {
         long id = borrowDao.insert(new BorrowRecord(0, "XXX", "An", "2026-12-23", "2026-12-30", null));
-        assertEquals(-1, id); // vi phạm khóa ngoại
+        assertEquals(-1, id);
     }
 }
