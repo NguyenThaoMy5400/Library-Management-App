@@ -20,61 +20,79 @@
             android:gravity="center"
             android:padding="15dp"/>
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Mã sách"
-            android:textSize="15sp"
-            android:layout_marginTop="15dp"/>
-
-        <EditText
-            android:id="@+id/edtBookId"
+        <TableLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:hint="Nhập mã sách"
-            android:inputType="text"/>
+            android:stretchColumns="1">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tên sách"
-            android:textSize="15sp"
-            android:layout_marginTop="12dp"/>
+            <TableRow
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
 
-        <EditText
-            android:id="@+id/edtBookTitle"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nhập tên sách"
-            android:inputType="textCapSentences"/>
+                <TextView
+                    android:layout_marginEnd="12dp"
+                    android:text="Mã sách"
+                    android:textSize="15sp" />
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tác giả"
-            android:textSize="15sp"
-            android:layout_marginTop="12dp"/>
+                <EditText
+                    android:id="@+id/edtBookId"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="Nhập mã sách"
+                    android:inputType="text" />
+            </TableRow>
 
-        <EditText
-            android:id="@+id/edtBookAuthor"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nhập tên tác giả"
-            android:inputType="textCapWords"/>
+            <TableRow
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Tổng số lượng"
-            android:textSize="15sp"
-            android:layout_marginTop="12dp"/>
+                <TextView
+                    android:layout_marginEnd="12dp"
+                    android:text="Tên sách"
+                    android:textSize="15sp" />
 
-        <EditText
-            android:id="@+id/edtBookQuantity"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:hint="Nhập số lượng sách"
-            android:inputType="number"/>
+                <EditText
+                    android:id="@+id/edtBookTitle"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="Nhập tên sách"
+                    android:inputType="textCapSentences" />
+            </TableRow>
+
+            <TableRow
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_marginEnd="12dp"
+                    android:text="Tác giả"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/edtBookAuthor"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="Nhập tên tác giả"
+                    android:inputType="textCapWords" />
+            </TableRow>
+
+            <TableRow
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical">
+
+                <TextView
+                    android:layout_marginEnd="12dp"
+                    android:text="Số lượng"
+                    android:textSize="15sp" />
+
+                <EditText
+                    android:id="@+id/edtBookQuantity"
+                    android:layout_width="0dp"
+                    android:layout_weight="1"
+                    android:hint="Nhập số lượng sách"
+                    android:inputType="number" />
+            </TableRow>
+        </TableLayout>
 
         <Button
             android:id="@+id/btnSaveBook"
