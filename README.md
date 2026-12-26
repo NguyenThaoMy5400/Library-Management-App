@@ -1,4 +1,4 @@
-# Library Management App – Nhóm 8
+# Library Management App 
 
 Ứng dụng Android quản lý đầu sách, mượn – trả sách và theo dõi hạn trả trong thư viện khoa (bài tập lớn môn **Lập trình ứng dụng di động** – Trường Đại học Thăng Long).
 
@@ -87,14 +87,14 @@ docs/
 
 ---
 
-## 5. Phân công nhóm (Nhóm 8)
+## 5. Phân công nhóm
 
 | Thành viên | Vai trò chính |
 | :--- | :--- |
-| Thành viên 1 | Model (`Book`, `BorrowRecord`), SQLite (`DbHelper`, `DAO`), `LibraryRepository` |
-| Thành viên 2 | UI chính (`MainActivity`, `BookDetailActivity`), Context Menu, giữ trạng thái, Slide thuyết trình  |
-| Thành viên 3 | Điều hướng Intent, `AddBookActivity`, `BorrowActivity`, `DatePickerDialog`, Tìm kiếm |
-| Thành viên 4 | `LibraryService`, `LibraryException`, tách `BorrowListActivity`, Kiểm thử (`TC-01` → `TC-13`), Báo cáo  |
+| Trần Linh Chi | Model (`Book`, `BorrowRecord`), SQLite (`DbHelper`, `DAO`), `LibraryRepository` |
+| Lại Thị Minh Châu | UI chính (`MainActivity`, `BookDetailActivity`), Context Menu, giữ trạng thái, Slide thuyết trình  |
+| Nguyễn Đặng Thái Anh | Điều hướng Intent, `AddBookActivity`, `BorrowActivity`, `DatePickerDialog`, Tìm kiếm |
+| Nguyễn Thị Thảo My | `LibraryService`, `LibraryException`, tách `BorrowListActivity`, Kiểm thử (`TC-01` → `TC-13`), Báo cáo  |
 
 ---
 
